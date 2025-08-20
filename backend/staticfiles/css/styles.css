@@ -1,0 +1,762 @@
+/* Base Styles */
+:root {
+    /* Dark Theme Variables (Default) */
+    --primary-purple: #6c5dd3;
+    --primary-blue: #0084ff;
+    --dark-bg: #1a1c23;
+    --darker-bg: #141518;
+    --card-bg: #222328;
+    --text-primary: #ffffff;
+    --text-secondary: #a5a5a5;
+    --gold-gradient: linear-gradient(135deg, #ffd700 0%, #b8860b 100%);
+    --blue-gradient: linear-gradient(135deg, #0084ff 0%, #0055a4 100%);
+    --purple-gradient: linear-gradient(135deg, #6c5dd3 0%, #4c3d9b 100%);
+    --border-radius: 12px;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Light Theme Variables */
+body.light {
+    --dark-bg: #f5f5f7;
+    --darker-bg: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Styles */
+.sidebar {
+    width: 240px;
+    background-color: var(--darker-bg);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    transition: background-color 0.3s ease;
+    border-right: 1px solid var(--border-color);
+}
+
+.logo {
+    padding: 10px 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+.nav-section {
+    margin-bottom: 20px;
+}
+
+.nav-section h3 {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    padding-left: 10px;
+    transition: color 0.3s ease;
+}
+
+.nav ul {
+    list-style: none;
+}
+
+.nav ul li {
+    margin-bottom: 5px;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.nav ul li.active {
+    background-color: var(--primary-purple);
+}
+
+.nav ul li a {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.nav ul li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+.pro-banner {
+    margin-top: auto;
+    background: var(--blue-gradient);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.pro-banner h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.pro-banner p {
+    font-size: 12px;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.btn-primary {
+    background-color: white;
+    color: var(--primary-blue);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content Styles */
+.main-content {
+    flex: 1;
+    margin-left: 240px;
+    padding: 20px;
+    transition: background-color 0.3s ease;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Mantém os elementos nos extremos */
+    padding: 10px 0;
+    margin-bottom: 20px;
+    position: relative; /* Adicionado para posicionamento relativo */
+}
+
+/* Estilo para o botão de toggle do menu */
+.menu-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+    position: absolute; /* Posicionamento absoluto */
+    left: 0; /* Alinhado à esquerda */
+}
+
+.menu-toggle:hover {
+    background-color: rgba(108, 93, 211, 0.1);
+}
+
+.menu-toggle i {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border-radius: 30px;
+    padding: 8px 15px;
+    width: 300px;
+    transition: background-color 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.search-bar i {
+    color: var(--text-secondary);
+    margin-right: 10px;
+    transition: color 0.3s ease;
+}
+
+.search-bar input {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    flex: 1;
+    outline: none;
+    transition: color 0.3s ease;
+}
+
+.search-bar input::placeholder {
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.search-btn {
+    background-color: var(--primary-purple);
+    border: none;
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-left: auto; /* Empurra para a direita */
+}
+
+.user-actions button {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Dashboard Content */
+.dashboard {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+/* Stats Cards */
+.stats-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    position: relative;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+/* These cards always keep their gradient backgrounds regardless of theme */
+.card.purple {
+    background: var(--purple-gradient);
+    border: none;
+}
+
+.card.blue {
+    background: var(--blue-gradient);
+    border: none;
+}
+
+.card.blue-gradient {
+    background: var(--blue-gradient);
+    border: none;
+}
+
+.card.gold-gradient {
+    background: var(--gold-gradient);
+    border: none;
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+}
+
+.card-content {
+    flex: 1;
+}
+
+.card-content h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.card-content p {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+.card-menu {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    cursor: pointer;
+}
+
+.card-chart {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    width: 100px;
+    height: 40px;
+}
+
+.card-tabs {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.card-tabs button {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.card-tabs button.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Growth Section */
+.growth-section {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    grid-column: 1 / 2;
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h3 {
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.section-header h2 {
+    font-size: 24px;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.period-selector select {
+    background-color: rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 15px;
+    border-radius: 20px;
+    outline: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.chart-container {
+    height: 500px;
+    position: relative;
+}
+
+/* Stocks Section */
+.stocks-section {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    grid-column: 2 / 3;
+    grid-row: 2 / 3;
+    box-shadow: var(--card-shadow);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.stocks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.stock-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.3s ease;
+}
+
+.stock-info h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+    transition: color 0.3s ease;
+}
+
+.profit {
+    color: #4caf50;
+    font-size: 12px;
+}
+
+.loss {
+    color: #f44336;
+    font-size: 12px;
+}
+
+.stock-chart {
+    width: 100px;
+    height: 40px;
+}
+
+.stock-price {
+    text-align: right;
+}
+
+.stock-price h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.stock-price.up {
+    color: #4caf50;
+}
+
+.stock-price.down {
+    color: #f44336;
+}
+
+.view-all {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.view-all a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.view-all a i {
+    margin-left: 5px;
+}
+
+/* Theme Toggle Styles */
+.theme-toggle {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background-color: rgba(108, 93, 211, 0.1);
+}
+
+body.light .theme-toggle i.fa-sun,
+body:not(.light) .theme-toggle i.fa-moon {
+    display: block;
+}
+
+body.light .theme-toggle i.fa-moon,
+body:not(.light) .theme-toggle i.fa-sun {
+    display: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+    
+    .stocks-section {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Estilos para o sidebar em dispositivos móveis */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        height: 100%;
+        width: 280px;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        box-shadow: none;
+    }
+    
+    .sidebar.active {
+        left: 0;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    /* Overlay para quando o menu estiver aberto */
+    body.sidebar-open::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+    }
+    
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    /* Ajuste para o header em dispositivos móveis */
+    .header {
+        padding-left: 40px; /* Espaço para o botão de menu */
+    }
+}
+
+/* Estilos para o sidebar em desktop */
+@media (min-width: 769px) {
+    /* Adicione após esta linha: */
+    
+    /* Botão para colapsar o sidebar */
+    .sidebar-collapse-btn {
+        position: absolute;
+        top: 20px;
+        right: -12px;
+        width: 24px;
+        height: 24px;
+        background-color: var(--primary-color);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: white;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        z-index: 101;
+        transition: transform 0.3s;
+    }
+    
+    .sidebar-collapse-btn i {
+        font-size: 12px;
+    }
+    
+    .sidebar.collapsed .sidebar-collapse-btn {
+        transform: rotate(180deg);
+    }
+    
+    /* Ajustes para o sidebar colapsado */
+    .sidebar.collapsed .logo {
+        padding: 15px 10px;
+    }
+    
+    .sidebar.collapsed .nav-section h3,
+    .sidebar.collapsed .nav a span,
+    .sidebar.collapsed .pro-banner p,
+    .sidebar.collapsed .pro-banner h3 {
+        display: none;
+    }
+    
+    .sidebar.collapsed .nav a {
+        justify-content: center;
+        padding: 10px;
+    }
+    
+    .sidebar.collapsed .pro-banner button {
+        margin: 10px auto;
+        display: block;
+    }
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 280px;
+        z-index: 100;
+        transition: left 0.3s ease;
+    }
+    
+    .main-content {
+        margin-left: 280px;
+        width: calc(100% - 280px);
+    }
+    
+    /* Opcional: Adicione suporte para colapsar o sidebar em desktop */
+    .sidebar.collapsed {
+        left: -240px;
+        width: 80px;
+    }
+    
+    .sidebar.collapsed + .main-content {
+        margin-left: 80px;
+        width: calc(100% - 80px);
+    }
+    
+    /* Ajuste para o header em desktop */
+    .header {
+        padding-left: 40px; /* Espaço para o botão de menu mesmo em desktop */
+    }
+}
+
+/* Adicione estas regras ao final do seu arquivo CSS */
+
+/* Modificar o campo de pesquisa em dispositivos móveis */
+@media (max-width: 768px) {
+    .search-bar {
+        width: auto;
+        background-color: transparent;
+        border: none;
+        padding: 0;
+    }
+    
+    .search-bar input, 
+    .search-btn {
+        display: none; /* Esconde o input e o botão de pesquisa */
+    }
+    
+    .search-bar i {
+        font-size: 18px;
+        margin-right: 0;
+        padding: 10px;
+        cursor: pointer;
+        color: var(--text-primary);
+    }
+    
+    /* Opcional: Adicionar um efeito hover para o ícone de pesquisa */
+    .search-bar i:hover {
+        background-color: rgba(108, 93, 211, 0.1);
+        border-radius: 50%;
+    }
+}
+
+/* Para telas muito pequenas, podemos esconder alguns botões de ação menos importantes */
+@media (max-width: 480px) {
+    .settings {
+        display: none; /* Esconde o botão de configurações em telas muito pequenas */
+    }
+    
+    .user-actions {
+        gap: 10px; /* Reduz o espaçamento entre os ícones */
+    }
+}
+
+/* Adicione estes estilos para o modal de pesquisa */
+.search-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1100;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 60px;
+    animation: fadeIn 0.2s ease;
+}
+
+.search-modal-content {
+    width: 90%;
+    max-width: 500px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: slideDown 0.3s ease;
+}
+
+.search-modal-content input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 16px;
+    padding: 10px;
+    outline: none;
+}
+
+.close-search {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
